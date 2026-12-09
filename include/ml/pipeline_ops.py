@@ -229,9 +229,9 @@ def promote_champion_artifact(
         archive_target = project_root / "artifacts" / "archive" / f"v{old_version}"
         archive_target.mkdir(parents=True, exist_ok=True)
         if champion_model.is_file():
-            shutil.copy2(champion_model, archive_target / "model.joblib")
+            shutil.copyfile(champion_model, archive_target / "model.joblib")
         if champion_metrics.is_file():
-            shutil.copy2(champion_metrics, archive_target / "metrics.json")
+            shutil.copyfile(champion_metrics, archive_target / "metrics.json")
         archived_dir = archive_target.relative_to(project_root).as_posix()
 
     winner = comparison_summary["best_challenger"]
@@ -239,7 +239,7 @@ def promote_champion_artifact(
     if not winner_model_path.is_file():
         raise FileNotFoundError(f"Winning challenger model missing: {winner_model_path}")
 
-    shutil.copy2(winner_model_path, champion_model)
+    shutil.copyfile(winner_model_path, champion_model)
 
     new_version = increment_major_version(old_version)
     promoted_at = datetime.now(timezone.utc).isoformat()
@@ -371,7 +371,7 @@ def write_batch_predictions_csv(
     out_abs_path = project_root / out_rel_path
     out_abs_path.parent.mkdir(parents=True, exist_ok=True)
 
-    shutil.copy2(staging_abs_path, out_abs_path)
+    shutil.copyfile(staging_abs_path, out_abs_path)
     logger.info("Saved batch predictions (%d rows) -> %s", inference_meta["record_count"], out_rel_path)
     return out_rel_path.as_posix()
 
