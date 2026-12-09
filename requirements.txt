@@ -1,0 +1,19 @@
+# PropVal Analytics — Pinned Project Dependencies
+# Compatible across Python 3.12 (local + FastAPI Docker) and Astro Runtime 3.4 (Airflow 3.4)
+
+# Layer 0 & 1: Data & ML Pipeline
+numpy==2.5.4
+pandas==3.1.0
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# Layer 2: FastAPI Serving, Validation, Frontend & Verification Client
+fastapi==0.162.0
+uvicorn==0.54.0
+pydantic==2.14.2
+httpx==0.28.1
+streamlit==1.68.0
+python-dotenv==1.2.4
+
+# Layer 3: AWS SageMaker & Cloud Integration
+boto3==1.43.117

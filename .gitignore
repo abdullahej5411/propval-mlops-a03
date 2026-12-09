@@ -1,0 +1,46 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Raw datasets & serialized model artifacts (keep directory placeholders only)
+data/*
+!data/.gitkeep
+artifacts/*
+!artifacts/.gitkeep
+*.csv
+*.joblib
+*.pkl
+*.tar.gz
+*.jsonl
+
+# Astro / Airflow local state
+logs/
+airflow.db
+airflow.cfg
+airflow-webserver.pid
+webserver_config.py
+airflow_settings.yaml
+.astro/standalone/
+.astro/worktrees/
+.astro/*.local.yml
+.astro/*.local.yaml
+astro
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
