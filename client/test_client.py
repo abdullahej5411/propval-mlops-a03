@@ -210,6 +210,9 @@ def run_suite(base_url: str) -> int:
             )
         )
 
+        # Allow FastAPI BackgroundTasks a brief moment to flush the JSONL audit log
+        time.sleep(0.25)
+
         # 6. GET /stats
         results.append(
             _run_check(
