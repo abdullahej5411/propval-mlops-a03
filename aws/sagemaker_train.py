@@ -201,7 +201,8 @@ def parse_args() -> argparse.Namespace:
         default=os.environ.get("SM_CHANNEL_TRAIN", ""),
     )
     parser.add_argument("--seed", type=int, default=42)
-    return parser.parse_args()
+    args, _ = parser.parse_known_args()
+    return args
 
 
 if __name__ == "__main__":
