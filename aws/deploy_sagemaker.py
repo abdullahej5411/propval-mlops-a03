@@ -54,6 +54,7 @@ def _get_sklearn_image_uri(region: str) -> str:
         "eu-central-1": "492215442770",
         "ap-south-1": "720646828776",
         "ap-southeast-1": "121021644041",
+        "ap-southeast-2": "783357654285",
     }
     if region not in account_map:
         raise ValueError(
