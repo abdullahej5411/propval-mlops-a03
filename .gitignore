@@ -8,6 +8,7 @@
 
 # Python & virtual environments
 .venv/
+.venv*/
 venv/
 __pycache__/
 *.py[cod]
